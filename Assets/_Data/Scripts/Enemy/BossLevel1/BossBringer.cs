@@ -79,7 +79,7 @@ public class BossBringer : DamageReceiver
         bool isSpecialScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Special";
         this.attackDamage = 1;
         this.bulletDamage = 1;
-        this.maxHealth = isSpecialScene ? 42 : 50;
+        this.maxHealth = isSpecialScene ? 36 : 48;
         this.hp = this.maxHealth;
         this.hpMax = this.maxHealth;
         this.spellHealAmount = Mathf.Min(this.spellHealAmount, 3);

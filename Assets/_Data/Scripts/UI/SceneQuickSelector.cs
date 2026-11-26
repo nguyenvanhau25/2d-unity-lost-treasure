@@ -109,7 +109,7 @@ public sealed class SceneQuickSelector : MonoBehaviour
         Stretch(title.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(20f, -34f), new Vector2(-20f, -6f));
 
         TextMeshProUGUI hint = CreateText(this.panel.transform, "Hint", 13f, FontStyles.Normal, TextAlignmentOptions.Left);
-        hint.text = "Chọn màn để test nhanh  •  F1: Ẩn/Hiện";
+        hint.text = "Chọn màn để test nhanh  |  F1: Ẩn/Hiện";
         hint.color = new Color(0.83f, 0.77f, 0.95f, 1f);
         Stretch(hint.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(20f, -55f), new Vector2(-20f, -31f));
 

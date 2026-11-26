@@ -145,6 +145,32 @@ public static class LostTreasureSceneHelper
         return 99;
     }
 
+    public static int GetCurrentStageNumber()
+    {
+        int order = GetStageOrder(SceneManager.GetActiveScene().name);
+        return (order >= 1 && order <= 6) ? order : 1;
+    }
+
+    public static int GetPlayerDamageBonusForCurrentScene()
+    {
+        return Mathf.Max(0, GetCurrentStageNumber() - 1);
+    }
+
+    public static int GetSwordDamageForCurrentScene()
+    {
+        return 5 + GetPlayerDamageBonusForCurrentScene();
+    }
+
+    public static int GetArrowDamageForCurrentScene()
+    {
+        return 4 + GetPlayerDamageBonusForCurrentScene();
+    }
+
+    public static int GetEnemyHpBonusForCurrentScene()
+    {
+        return Mathf.Max(0, GetCurrentStageNumber() - 1) * 2;
+    }
+
 #if UNITY_EDITOR
     [InitializeOnLoadMethod]
     private static void RenameLegacySceneAssetsInEditor()

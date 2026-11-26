@@ -4,6 +4,17 @@ using UnityEngine;
 
 public class InputManager : DinoBehaviourScript
 {
+    public static bool StartWithBow { get; private set; }
+
+    public static void SetStartingWeapon(bool useBow)
+    {
+        StartWithBow = useBow;
+        if (instance != null)
+        {
+            instance.SetWeapon(useBow);
+        }
+    }
+
     [Header("Input Manager")]
     private int On = 0;
     protected static InputManager instance;
@@ -24,6 +35,13 @@ public class InputManager : DinoBehaviourScript
         base.Awake();
         if (InputManager.instance != null) Debug.LogWarning("Only 1 InputManager allow exist");
         InputManager.instance = this;
+        this.SetWeapon(StartWithBow);
+    }
+
+    public void SetWeapon(bool useBow)
+    {
+        this.inputSwitchWeapon = useBow;
+        this.On = useBow ? 1 : 0;
     }
     protected void Update()
     {
@@ -55,6 +73,16 @@ public class InputManager : DinoBehaviourScript
     }
     protected void GetInputChangeWeapon()
     {
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            this.SetWeapon(false);
+            return;
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            this.SetWeapon(true);
+            return;
+        }
         if (Input.GetKeyDown(KeyCode.R) && this.On == 0)
         {
             this.inputSwitchWeapon = true;

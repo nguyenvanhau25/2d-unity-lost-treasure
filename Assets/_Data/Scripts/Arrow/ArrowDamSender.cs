@@ -10,8 +10,13 @@ public class ArrowDamSender : DamageSender
     protected override void LoadComponent()
     {
         base.LoadComponent();
-        this.damage = 4; // Buff arrow to 4 damage
+        this.damage = LostTreasureSceneHelper.GetArrowDamageForCurrentScene();
         this.LoadArrowCtrl();
+    }
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        this.damage = LostTreasureSceneHelper.GetArrowDamageForCurrentScene();
     }
     protected void LoadArrowCtrl()
     {
@@ -53,6 +58,7 @@ public class ArrowDamSender : DamageSender
 
         if (!this.canSendDamage) return;
 
+        CombatFeedbackVfx.SpawnArrowImpact(collider.position);
         this.arrowCtrl.ArrowDespawn.DespawnObj();
         this.canSendDamage = false;
     }

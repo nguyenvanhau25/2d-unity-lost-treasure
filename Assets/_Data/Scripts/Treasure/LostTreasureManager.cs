@@ -52,17 +52,17 @@ public class LostTreasureManager : MonoBehaviour
 
     public static readonly string[] LandNames = new string[]
     {
-        "Rừng Khởi Đầu",
         "Rừng Hắc Ám",
         "Hang Động Cổ Xưa",
+        "Chiến Trường Cổ Đại",
         "Đền Cổ Bị Nguyền Rủa"
     };
 
     public static readonly string[] FragmentNames = new string[]
     {
-        "Mảnh Chìa Khóa Rừng Xanh",
         "Mảnh Chìa Khóa Hắc Ám",
         "Mảnh Chìa Khóa Lòng Đất",
+        "Mảnh Chìa Khóa Chiến Trường",
         "Mảnh Chìa Khóa Đền Cổ"
     };
 
@@ -170,7 +170,7 @@ public class LostTreasureManager : MonoBehaviour
         SceneStoryOverlay overlay = SceneStoryOverlay.GetOrCreate();
         if (overlay != null)
         {
-            string title = "★ HỢP NHẤT CHÌA KHÓA HOÀN CHỈNH ★";
+            string title = "HỢP NHẤT CHÌA KHÓA HOÀN CHỈNH";
             string msg = "Bốn mảnh chìa khóa cổ đại hòa quyện vào nhau, tái sinh thành [CHÌA KHÓA CỔ ĐẠI HOÀN CHỈNH]!\nGiờ đây bạn đã có thể mở Rương Kho Báu Bí Ẩn!";
             Color masterKeyColor = new Color(1f, 0.9f, 0.4f);
             yield return overlay.ShowMessage(title, msg, 4.0f, masterKeyColor);
@@ -204,9 +204,9 @@ public class LostTreasureManager : MonoBehaviour
     public static int GetCurrentSceneFragmentIndex()
     {
         string sceneName = SceneManager.GetActiveScene().name;
-        if (LostTreasureSceneHelper.IsForestStart(sceneName)) return 0;
-        if (LostTreasureSceneHelper.IsDarkForest(sceneName)) return 1;
-        if (LostTreasureSceneHelper.IsAncientCave(sceneName)) return 2;
+        if (LostTreasureSceneHelper.IsDarkForest(sceneName)) return 0;
+        if (LostTreasureSceneHelper.IsAncientCave(sceneName)) return 1;
+        if (LostTreasureSceneHelper.IsGuardianBattlefield(sceneName)) return 2;
         if (LostTreasureSceneHelper.IsCursedTemple(sceneName)) return 3;
         return -1;
     }

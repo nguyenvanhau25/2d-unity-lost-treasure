@@ -491,7 +491,7 @@ public class AncientRunePuzzle : MonoBehaviour
 
         if (this.headerProgressText != null)
         {
-            this.headerProgressText.text = $"📜 GIẢI ĐỐ MỞ PHONG ẤN ĐỀN CỔ ({this.solvedCount}/{RequiredRiddlesToSolve} ĐÃ GIẢI)";
+            this.headerProgressText.text = $"GIẢI ĐỐ MỞ PHONG ẤN ĐỀN CỔ ({this.solvedCount}/{RequiredRiddlesToSolve} ĐÃ GIẢI)";
         }
 
         for (int i = 0; i < this.progressDots.Length; i++)
@@ -531,7 +531,7 @@ public class AncientRunePuzzle : MonoBehaviour
 
         if (this.feedbackText != null)
         {
-            this.feedbackText.text = "💡 Chọn đáp án bằng CHUỘT hoặc nhấn phím số [1], [2], [3] trên bàn phím.";
+            this.feedbackText.text = "Chọn đáp án bằng CHUỘT hoặc nhấn phím số [1], [2], [3] trên bàn phím.";
             this.feedbackText.color = new Color(0.82f, 0.9f, 1f, 0.95f);
         }
     }
@@ -556,7 +556,7 @@ public class AncientRunePuzzle : MonoBehaviour
 
             if (this.feedbackText != null)
             {
-                this.feedbackText.text = $"✗ Chưa chính xác! Gợi ý: {current.Hint}";
+                this.feedbackText.text = $"[X] Chưa chính xác! Gợi ý: {current.Hint}";
                 this.feedbackText.color = new Color(1f, 0.55f, 0.45f, 1f);
             }
         }
@@ -584,7 +584,7 @@ public class AncientRunePuzzle : MonoBehaviour
 
         if (this.feedbackText != null)
         {
-            this.feedbackText.text = $"✓ CHÍNH XÁC! Đã hóa giải {this.solvedCount}/{RequiredRiddlesToSolve} tầng phong ấn cổ đại!";
+            this.feedbackText.text = $"[OK] CHÍNH XÁC! Đã hóa giải {this.solvedCount}/{RequiredRiddlesToSolve} tầng phong ấn cổ đại!";
             this.feedbackText.color = new Color(0.35f, 1f, 0.62f, 1f);
         }
 
@@ -607,7 +607,7 @@ public class AncientRunePuzzle : MonoBehaviour
     {
         if (this.gateStatusLabel == null) return;
         this.gateStatusLabel.text =
-            $"🔒 CỬA PHONG ẤN ĐỀN CỔ [{this.solvedCount}/{RequiredRiddlesToSolve} CÂU ĐỐ]\n" +
+            $"CỬA PHONG ẤN ĐỀN CỔ [{this.solvedCount}/{RequiredRiddlesToSolve} CÂU ĐỐ]\n" +
             $"<size=2.0>[Chạm vào Bia Đá Cổ Ngữ hoặc nhấn phím E để giải 3 câu đố mở cửa]</size>";
     }
 

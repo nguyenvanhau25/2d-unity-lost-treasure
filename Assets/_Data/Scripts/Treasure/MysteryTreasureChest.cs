@@ -405,7 +405,7 @@ public class MysteryTreasureChest : MonoBehaviour
 
         // 1. Vương Miện Hoàng Gia Cổ Đại rơi xuống chính giữa sân đất dưới chân tháp
         this.SpawnSingleTreasure(
-            "👑 Vương Miện Hoàng Gia Cổ Đại",
+            "Vương Miện Hoàng Gia Cổ Đại",
             CreateCrownSprite(),
             new Color(1f, 0.92f, 0.28f, 1f),
             chestTopPos,
@@ -418,7 +418,7 @@ public class MysteryTreasureChest : MonoBehaviour
 
         // 2. Hai Chén Thánh Hoàng Kim rơi xuống hai bên sân đất dưới tháp
         this.SpawnSingleTreasure(
-            "🏆 Chén Thánh Hoàng Kim",
+            "Chén Thánh Hoàng Kim",
             CreateChaliceSprite(),
             new Color(1f, 0.86f, 0.25f, 1f),
             chestTopPos,
@@ -428,7 +428,7 @@ public class MysteryTreasureChest : MonoBehaviour
             2.2f);
 
         this.SpawnSingleTreasure(
-            "🏆 Cúp Ngọc Bích Cổ Đại",
+            "Cúp Ngọc Bích Cổ Đại",
             CreateChaliceSprite(),
             new Color(0.4f, 1f, 0.85f, 1f),
             chestTopPos,
@@ -464,14 +464,14 @@ public class MysteryTreasureChest : MonoBehaviour
         };
         string[] gemNames =
         {
-            "💎 Đại Kim Cương Vĩnh Hằng",
-            "♦ Hồng Ngọc Huyết Long",
-            "❖ Ngọc Lục Bảo Rừng Sao",
-            "✦ Thạch Anh Tím Đền Cổ",
-            "★ Hoàng Ngọc Thái Dương",
-            "💎 Lam Ngọc Đại Dương",
-            "♦ Chu Ngọc Hoàng Gia",
-            "❖ Bích Ngọc Ngàn Năm"
+            "Đại Kim Cương Vĩnh Hằng",
+            "Hồng Ngọc Huyết Long",
+            "Ngọc Lục Bảo Rừng Sao",
+            "Thạch Anh Tím Đền Cổ",
+            "Hoàng Ngọc Thái Dương",
+            "Lam Ngọc Đại Dương",
+            "Chu Ngọc Hoàng Gia",
+            "Bích Ngọc Ngàn Năm"
         };
 
         Sprite gemSprite = CreateGemSprite();
@@ -506,7 +506,7 @@ public class MysteryTreasureChest : MonoBehaviour
         for (int i = 0; i < ingotGroundOffsets.Length; i++)
         {
             this.SpawnSingleTreasure(
-                "🪙 Thỏi Vàng Hoàng Gia",
+                "Thỏi Vàng Hoàng Gia",
                 ingotSprite,
                 new Color(1f, 0.86f, 0.24f, 1f),
                 chestTopPos,
@@ -525,7 +525,7 @@ public class MysteryTreasureChest : MonoBehaviour
             Vector3 coinGroundTarget = transform.position + new Vector3(offsetX, offsetY, 0f);
 
             this.SpawnSingleTreasure(
-                "🪙 Đồng Vàng Cổ Đại",
+                "Đồng Vàng Cổ Đại",
                 coinSprite,
                 new Color(1f, 0.9f, 0.28f, 1f),
                 chestTopPos,
@@ -589,7 +589,7 @@ public class MysteryTreasureChest : MonoBehaviour
     public void OnTreasureItemCollected(string itemTitle, Vector3 worldPos)
     {
         this.collectedTreasureCount++;
-        this.SpawnFloatingPopup(itemTitle, worldPos);
+        CombatFeedbackVfx.SpawnPickupBurst(worldPos, new Color(1f, 0.9f, 0.35f, 0.95f));
         this.RefreshBottomBarStatus();
     }
 
@@ -723,7 +723,7 @@ public class MysteryTreasureChest : MonoBehaviour
         CreateUIText(
             vacuumBtnObj.transform,
             "Label",
-            "🧲 THU THẬP TẤT CẢ KHO BÁU [Phím E]",
+            "THU THẬP TẤT CẢ KHO BÁU [Phím E]",
             font,
             19f,
             FontStyles.Bold,
@@ -746,7 +746,7 @@ public class MysteryTreasureChest : MonoBehaviour
         CreateUIText(
             finishBtnObj.transform,
             "Label",
-            "🏆 HOÀN THÀNH & VỀ MÀN HÌNH CHÍNH [ENTER]",
+            "HOÀN THÀNH & VỀ MÀN HÌNH CHÍNH [ENTER]",
             font,
             19f,
             FontStyles.Bold,
@@ -763,7 +763,7 @@ public class MysteryTreasureChest : MonoBehaviour
         if (this.collectedTreasureCount >= this.totalTreasureCount && this.totalTreasureCount > 0)
         {
             this.bottomBarStatusText.text =
-                $"👑 ĐÃ THU THẬP TRỌN VẸN KHO BÁU THẤT LẠC ({this.collectedTreasureCount}/{this.totalTreasureCount} BÁU VẬT)! 👑";
+                $"ĐÃ THU THẬP TRỌN VẸN KHO BÁU THẤT LẠC ({this.collectedTreasureCount}/{this.totalTreasureCount} BÁU VẬT)!";
             if (this.bottomBarSubText != null)
             {
                 this.bottomBarSubText.text =
@@ -774,7 +774,7 @@ public class MysteryTreasureChest : MonoBehaviour
         else
         {
             this.bottomBarStatusText.text =
-                $"✦ KHO BÁU THẤT LẠC ĐÃ RƠI XUỐNG ĐẤT — ĐÃ NHẶT: {this.collectedTreasureCount} / {this.totalTreasureCount} BÁU VẬT ✦";
+                $"KHO BÁU THẤT LẠC ĐÃ RƠI XUỐNG ĐẤT - ĐÃ NHẶT: {this.collectedTreasureCount} / {this.totalTreasureCount} BÁU VẬT";
         }
     }
 

@@ -3,7 +3,7 @@ public class PlayerMovement : PlayerAbstract
 {
     [Header("Player Movement")]
     [SerializeField] protected Rigidbody2D _rb;
-    [SerializeField] protected int speed = 5;
+    [SerializeField] protected float speed = 3.8f;
     [SerializeField] protected float horizontal;
     [SerializeField] protected float vertical;
     [SerializeField] protected bool switchWeapon;
@@ -15,6 +15,11 @@ public class PlayerMovement : PlayerAbstract
     protected override void Start()
     {
         base.Start();
+        this.speed = Mathf.Min(this.speed, 3.8f);
+        if (InputManager.Instance != null)
+        {
+            this.switchWeapon = InputManager.Instance.InputSwitchWeapon;
+        }
      //   transform.parent.position = currentPlayer.intialValue;
     }
     protected override void LoadComponent()
@@ -72,7 +77,13 @@ public class PlayerMovement : PlayerAbstract
         if (this.playerCtrl == null || this.playerCtrl.PlayerDamReceive == null || InputManager.Instance == null) return;
         if (this.playerCtrl.PlayerDamReceive.IsHurt) return;
         if (this.TerminateCondition()) return;
-        this.switchWeapon = InputManager.Instance.InputSwitchWeapon;
+        bool nextWeapon = InputManager.Instance.InputSwitchWeapon;
+        if (nextWeapon != this.switchWeapon)
+        {
+            this.switchWeapon = nextWeapon;
+            if (AudioManagerr.Instance != null) AudioManagerr.Instance.PlaySFX("ClickBtn", 0.65f);
+            CombatFeedbackVfx.SpawnWeaponSwitchFlash(transform.position, this.switchWeapon);
+        }
     }
     public bool TerminateCondition()
     {

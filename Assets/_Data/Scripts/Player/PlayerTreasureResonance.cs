@@ -13,7 +13,7 @@ public class PlayerTreasureResonance : MonoBehaviour
 {
     [Header("Treasure Resonance")]
     [SerializeField] protected float radius = 4.2f;
-    [SerializeField] protected float cooldown = 15f;
+    [SerializeField] protected float cooldown = 24f;
     [SerializeField] protected float pulseInterval = 0.42f;
     [SerializeField] protected int pulseDamage = 2;
     [SerializeField] protected int detonationDamage = 5;
@@ -41,6 +41,7 @@ public class PlayerTreasureResonance : MonoBehaviour
     protected void Awake()
     {
         this.playerCtrl = GetComponent<PlayerCtrl>();
+        this.cooldown = Mathf.Max(this.cooldown, 24f);
         string sceneName = SceneManager.GetActiveScene().name;
         this.unlocked = LostTreasureSceneHelper.IsGuardianBattlefield(sceneName) || LostTreasureSceneHelper.IsTreasureSanctum(sceneName);
         if (!this.unlocked) enabled = false;
@@ -244,7 +245,7 @@ public class PlayerTreasureResonance : MonoBehaviour
         rect.sizeDelta = new Vector2(460f, 68f);
         Image background = this.CreateImage(banner.transform, "BannerGlow", new Color(0.16f, 0.035f, 0.28f, 0.92f));
         this.Stretch(background.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        this.CreateText(banner.transform, "BannerText", "SKILL UNLOCKED  •  TREASURE RESONANCE  [Q]", 19,
+        this.CreateText(banner.transform, "BannerText", "SKILL UNLOCKED  -  TREASURE RESONANCE  [Q]", 19,
             TextAlignmentOptions.Center, Vector2.zero, Vector2.one, new Vector2(12f, 8f), new Vector2(-12f, -8f), new Color(1f, 0.8f, 0.28f));
 
         CanvasGroup group = banner.GetComponent<CanvasGroup>();

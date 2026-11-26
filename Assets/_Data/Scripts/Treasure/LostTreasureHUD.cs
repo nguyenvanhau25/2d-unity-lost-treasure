@@ -19,6 +19,7 @@ public class LostTreasureHUD : MonoBehaviour
     private GameObject rootCanvas;
     private TextMeshProUGUI masterKeyStatusText;
     private TextMeshProUGUI objectiveText;
+    private TextMeshProUGUI weaponStatusText;
     private readonly Image[] fragmentSlotBackgrounds = new Image[4];
     private readonly Image[] fragmentKeyIcons = new Image[4];
     private readonly TextMeshProUGUI[] fragmentSlotLabels = new TextMeshProUGUI[4];
@@ -146,7 +147,7 @@ public class LostTreasureHUD : MonoBehaviour
             }
             if (this.fragmentSlotLabels[i] != null)
             {
-                this.fragmentSlotLabels[i].text = hasIt ? $"✓{i + 1}" : $"{i + 1}";
+                this.fragmentSlotLabels[i].text = hasIt ? $"{i + 1}*" : $"{i + 1}";
                 this.fragmentSlotLabels[i].color = hasIt
                     ? new Color(0.45f, 1f, 0.55f, 1f)
                     : new Color(0.68f, 0.72f, 0.78f, 0.75f);
@@ -157,12 +158,12 @@ public class LostTreasureHUD : MonoBehaviour
         {
             if (isMasterKey)
             {
-                this.masterKeyStatusText.text = "🔑 ĐỦ 4/4\n<size=8><color=#66FF88>ĐÃ GHÉP</color></size>";
+                this.masterKeyStatusText.text = "ĐỦ 4/4\n<size=8><color=#66FF88>ĐÃ GHÉP</color></size>";
                 this.masterKeyStatusText.color = new Color(1f, 0.92f, 0.32f, 1f);
             }
             else
             {
-                this.masterKeyStatusText.text = $"🔑 CHÌA KHÓA\n<size=11><b>{count} / 4</b></size>";
+                this.masterKeyStatusText.text = $"CHÌA KHÓA\n<size=11><b>{count} / 4</b></size>";
                 this.masterKeyStatusText.color = new Color(1f, 0.90f, 0.55f, 1f);
             }
         }
@@ -172,41 +173,52 @@ public class LostTreasureHUD : MonoBehaviour
             string sceneName = SceneManager.GetActiveScene().name;
             if (LostTreasureSceneHelper.IsForestStart(sceneName))
             {
-                this.objectiveText.text = LostTreasureManager.Instance.HasFragment(0)
-                    ? "✔ [Rừng Sao] Đã có Mảnh 1/4 — Vào cổng sang Rừng Hắc Ám"
-                    : "➤ [Màn 1: Rừng Sao] Nhặt Mảnh Chìa Khóa 1/4 trước cổng";
+                this.objectiveText.text = "> [Màn 1: Rừng Sao] Làm quen chiến đấu & tiến vào cổng tới Rừng Hắc Ám";
             }
             else if (LostTreasureSceneHelper.IsDarkForest(sceneName))
             {
-                this.objectiveText.text = LostTreasureManager.Instance.HasFragment(1)
-                    ? "✔ [Rừng Hắc Ám] Đã có Mảnh 2/4 — Bước vào cửa Hang Động"
-                    : "➤ [Màn 2: Rừng Hắc Ám] Vượt bẫy lên đồi nhặt Mảnh 2/4";
+                this.objectiveText.text = LostTreasureManager.Instance.HasFragment(0)
+                    ? "[OK] [Rừng Hắc Ám] Đã có Mảnh 1/4 - Bước vào cửa Hang Động"
+                    : "> [Màn 2: Rừng Hắc Ám] Vượt bẫy lên đồi nhặt Mảnh 1/4";
             }
             else if (LostTreasureSceneHelper.IsAncientCave(sceneName))
             {
-                this.objectiveText.text = LostTreasureManager.Instance.HasFragment(2)
-                    ? "✔ [Hang Động Cổ] Đã có Mảnh 3/4 — Tiến sang Chiến Trường"
-                    : "➤ [Màn 3: Hang Động Cổ] Lên tầng 3 nhặt Mảnh Chìa Khóa 3/4";
+                this.objectiveText.text = LostTreasureManager.Instance.HasFragment(1)
+                    ? "[OK] [Hang Động Cổ] Đã có Mảnh 2/4 - Tiến sang Chiến Trường"
+                    : "> [Màn 3: Hang Động Cổ] Lên tầng 3 nhặt Mảnh Chìa Khóa 2/4";
             }
             else if (LostTreasureSceneHelper.IsGuardianBattlefield(sceneName))
             {
-                this.objectiveText.text = "➤ [Màn 4: Chiến Trường Cổ] Vượt Đại Hộ Vệ & vào cổng tới Đền Cổ";
+                this.objectiveText.text = LostTreasureManager.Instance.HasFragment(2)
+                    ? "[OK] [Chiến Trường Cổ] Đã có Mảnh 3/4 - Vào cổng tới Đền Cổ"
+                    : "> [Màn 4: Chiến Trường Cổ] Hạ Đại Hộ Vệ & nhặt Mảnh 3/4";
             }
             else if (LostTreasureSceneHelper.IsCursedTemple(sceneName))
             {
                 this.objectiveText.text = LostTreasureManager.Instance.HasFragment(3)
-                    ? "✔ [Đền Cổ] Đủ 4/4 Mảnh — Bước lên Bệ Thờ sang Tháp Kho Báu"
-                    : "➤ [Màn 5: Đền Cổ] Giải 3 Câu Đố mở Cửa Phong Ấn & hạ Guardian";
+                    ? "[OK] [Đền Cổ] Đủ 4/4 Mảnh - Bước lên Bệ Thờ sang Tháp Kho Báu"
+                    : "> [Màn 5: Đền Cổ] Giải 3 Câu Đố mở Cửa Phong Ấn & hạ Boss";
             }
             else if (LostTreasureSceneHelper.IsTreasureSanctum(sceneName))
             {
-                this.objectiveText.text = "➤ [Màn 6: Tháp Kho Báu] Hạ Hộ Vệ & mở Rương Kho Báu trên Tháp";
+                this.objectiveText.text = "> [Màn 6: Tháp Kho Báu] Hạ Hộ Vệ & mở Rương Kho Báu trên Tháp";
             }
             else
             {
-                this.objectiveText.text = "➤ Thu thập đủ 4 Mảnh Chìa Khóa Cổ Đại";
+                this.objectiveText.text = "> Thu thập đủ 4 Mảnh Chìa Khóa Cổ Đại";
             }
         }
+    }
+
+    private void Update()
+    {
+        if (this.weaponStatusText == null) return;
+        bool isBow = InputManager.Instance != null ? InputManager.Instance.InputSwitchWeapon : InputManager.StartWithBow;
+        int swordDmg = LostTreasureSceneHelper.GetSwordDamageForCurrentScene();
+        int arrowDmg = LostTreasureSceneHelper.GetArrowDamageForCurrentScene();
+        this.weaponStatusText.text = isBow
+            ? $"Vũ khí: <color=#66E5FF><b>CUNG TÊN</b></color> (Sát thương: {arrowDmg})  |  Đổi: [1] Kiếm / [2] Cung / [R]"
+            : $"Vũ khí: <color=#FFD666><b>KIẾM</b></color> (Sát thương: {swordDmg})  |  Đổi: [1] Kiếm / [2] Cung / [R]";
     }
 
     private IEnumerator PulseSlot(int index)
@@ -384,5 +396,34 @@ public class LostTreasureHUD : MonoBehaviour
         this.objectiveText.alignment = TextAlignmentOptions.Center;
         this.objectiveText.color = new Color(0.95f, 0.90f, 0.68f, 0.96f);
         this.objectiveText.raycastTarget = false;
+
+        // Compact Weapon Strip right below the Objective Strip
+        GameObject weaponBg = new GameObject("WeaponStrip", typeof(RectTransform), typeof(Image));
+        weaponBg.transform.SetParent(borderObj.transform, false);
+        RectTransform weaponBgRect = weaponBg.GetComponent<RectTransform>();
+        weaponBgRect.anchorMin = new Vector2(0f, 0f);
+        weaponBgRect.anchorMax = new Vector2(1f, 0f);
+        weaponBgRect.pivot = new Vector2(0.5f, 1f);
+        weaponBgRect.anchoredPosition = new Vector2(0f, -19f);
+        weaponBgRect.sizeDelta = new Vector2(0f, 14f);
+
+        Image weaponBgImg = weaponBg.GetComponent<Image>();
+        weaponBgImg.color = new Color(0.06f, 0.08f, 0.12f, 0.82f);
+        weaponBgImg.raycastTarget = false;
+
+        GameObject weaponTextGO = new GameObject("WeaponStatusText", typeof(RectTransform), typeof(TextMeshProUGUI));
+        weaponTextGO.transform.SetParent(weaponBg.transform, false);
+        RectTransform weaponTextRect = weaponTextGO.GetComponent<RectTransform>();
+        weaponTextRect.anchorMin = Vector2.zero;
+        weaponTextRect.anchorMax = Vector2.one;
+        weaponTextRect.offsetMin = new Vector2(4f, 0f);
+        weaponTextRect.offsetMax = new Vector2(-4f, 0f);
+
+        this.weaponStatusText = weaponTextGO.GetComponent<TextMeshProUGUI>();
+        if (defaultFont != null) this.weaponStatusText.font = defaultFont;
+        this.weaponStatusText.fontSize = 6.4f;
+        this.weaponStatusText.alignment = TextAlignmentOptions.Center;
+        this.weaponStatusText.color = new Color(0.88f, 0.92f, 1f, 0.96f);
+        this.weaponStatusText.raycastTarget = false;
     }
 }

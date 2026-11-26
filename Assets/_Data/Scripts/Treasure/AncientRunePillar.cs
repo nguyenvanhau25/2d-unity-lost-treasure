@@ -102,19 +102,19 @@ public class AncientRunePillar : MonoBehaviour
             this.runeSymbolText.color = this.isActivated
                 ? new Color(0.35f, 1f, 0.72f, 1f)
                 : new Color(1f, 0.9f, 0.35f, 1f);
-            this.runeSymbolText.text = this.isActivated ? "✦" : "📜";
+            this.runeSymbolText.text = this.isActivated ? "OK" : "?";
         }
 
         if (this.statusLabel != null)
         {
             if (this.isActivated)
             {
-                this.statusLabel.text = $"✦ BIA ĐÁ CỔ NGỮ [{this.solvedCount}/{this.totalRequired}]\n<size=1.8>[ĐÃ GIẢI ĐỦ 3 CÂU ĐỐ — CỬA ĐÃ MỞ!]</size>";
+                this.statusLabel.text = $"[{this.solvedCount}/{this.totalRequired}] ĐÃ MỞ";
                 this.statusLabel.color = new Color(0.35f, 1f, 0.85f, 1f);
             }
             else
             {
-                this.statusLabel.text = $"📜 BIA ĐÁ CÂU ĐỐ PHONG ẤN [{this.solvedCount}/{this.totalRequired}]\n<size=1.9>[Chạm vào hoặc nhấn phím E để giải 3 câu đố mở cửa]</size>";
+                this.statusLabel.text = $"[{this.solvedCount}/{this.totalRequired}] (Phím E)";
                 this.statusLabel.color = new Color(1f, 0.9f, 0.38f, 1f);
             }
         }
@@ -137,29 +137,35 @@ public class AncientRunePillar : MonoBehaviour
         GameObject textObj = new GameObject("RuneSymbol");
         textObj.transform.SetParent(transform, false);
         textObj.transform.localPosition = new Vector3(0f, 0.18f, 0f);
+        textObj.transform.localScale = Vector3.one * 0.1f;
 
         this.runeSymbolText = textObj.AddComponent<TextMeshPro>();
         if (TMP_Settings.defaultFontAsset != null)
         {
             this.runeSymbolText.font = TMP_Settings.defaultFontAsset;
         }
-        this.runeSymbolText.text = "📜";
-        this.runeSymbolText.fontSize = 3.6f;
+        this.runeSymbolText.text = "?";
+        this.runeSymbolText.fontSize = 36f;
         this.runeSymbolText.alignment = TextAlignmentOptions.Center;
         this.runeSymbolText.color = new Color(1f, 0.9f, 0.35f, 1f);
+        this.runeSymbolText.outlineWidth = 0.22f;
+        this.runeSymbolText.outlineColor = new Color32(10, 12, 20, 220);
         this.runeSymbolText.sortingOrder = 17;
 
         GameObject labelObj = new GameObject("RuneStatusLabel");
         labelObj.transform.SetParent(transform, false);
         labelObj.transform.localPosition = new Vector3(0f, 1.75f, 0f);
+        labelObj.transform.localScale = Vector3.one * 0.1f;
 
         this.statusLabel = labelObj.AddComponent<TextMeshPro>();
         if (TMP_Settings.defaultFontAsset != null)
         {
             this.statusLabel.font = TMP_Settings.defaultFontAsset;
         }
-        this.statusLabel.fontSize = 2.1f;
+        this.statusLabel.fontSize = 21f;
         this.statusLabel.alignment = TextAlignmentOptions.Center;
+        this.statusLabel.outlineWidth = 0.22f;
+        this.statusLabel.outlineColor = new Color32(10, 12, 20, 220);
         this.statusLabel.sortingOrder = 18;
     }
 

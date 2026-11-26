@@ -15,16 +15,16 @@ EditorBuildSettings:
     path: Assets/_Data/Scenes/DarkForestScene.unity
     guid: ad4587e52f73e214f88b2bb220bcf69a
   - enabled: 1
-    path: Assets/_Data/Scenes/RecusePrincess.unity
+    path: Assets/_Data/Scenes/CursedTempleScene.unity
     guid: 84e6077f291a100479d7d17ff8756929
   - enabled: 1
-    path: Assets/_Data/Scenes/Special.unity
+    path: Assets/_Data/Scenes/TreasureSanctumScene.unity
     guid: aa9be19a67239fe4ea0cfeeefb5af3bc
   - enabled: 1
-    path: Assets/_Data/Scenes/LastWar.unity
+    path: Assets/_Data/Scenes/GuardianBattlefieldScene.unity
     guid: 625c5013532b1a24694c8eb03ea44979
   - enabled: 1
-    path: Assets/_Data/Scenes/InsideCave.unity
+    path: Assets/_Data/Scenes/AncientCaveScene.unity
     guid: 724253d14f0b5c6478fe323813aad157
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

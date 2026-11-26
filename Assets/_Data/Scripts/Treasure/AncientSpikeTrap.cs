@@ -238,8 +238,9 @@ public class AncientSpikeTrap : MonoBehaviour
 
         if (AudioManagerr.Instance != null)
         {
-            AudioManagerr.Instance.PlaySFX("SwordSlash", 0.38f);
+            AudioManagerr.Instance.PlaySFX("Sword", 0.35f);
         }
+        CombatFeedbackVfx.SpawnHitSpark(transform.position + new Vector3(0f, 0.2f, 0f), new Color(1f, 0.35f, 0.25f, 0.75f), 0.55f);
 
         this.DamageOverlappingPlayers();
         yield return new WaitForSeconds(duration);
@@ -357,24 +358,9 @@ public class AncientSpikeTrap : MonoBehaviour
         Transform existingLabel = transform.Find("TrapWarningLabel");
         if (existingLabel != null)
         {
-            this.warningLabel = existingLabel.GetComponent<TextMeshPro>();
-            return;
+            Destroy(existingLabel.gameObject);
         }
-
-        GameObject textObj = new GameObject("TrapWarningLabel");
-        textObj.transform.SetParent(transform, false);
-        textObj.transform.localPosition = new Vector3(0f, 1.05f, 0f);
-
-        this.warningLabel = textObj.AddComponent<TextMeshPro>();
-        if (TMP_Settings.defaultFontAsset != null)
-        {
-            this.warningLabel.font = TMP_Settings.defaultFontAsset;
-        }
-        this.warningLabel.text = "⚙ BẪY GAI";
-        this.warningLabel.fontSize = 2.3f;
-        this.warningLabel.alignment = TextAlignmentOptions.Center;
-        this.warningLabel.color = new Color(1f, 0.78f, 0.28f, 0.9f);
-        this.warningLabel.sortingOrder = 16;
+        this.warningLabel = null;
     }
 
     private static Sprite CreateBasePlateSprite()

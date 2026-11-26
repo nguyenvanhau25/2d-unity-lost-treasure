@@ -40,23 +40,17 @@ public class LandChallengesSetup : MonoBehaviour
         this.EnsureStageExitsActive();
 
         string activeScene = SceneManager.GetActiveScene().name;
-        if (LostTreasureSceneHelper.IsForestStart(activeScene))
-        {
-            // Đặt Bệ Đá Mảnh Chìa Khóa 1 ngay chính giữa mặt đường dẫn tới cổng (x = 15.5, y = -0.05)
-            SpawnFragmentAtPositionOrBeforeExit(
-                0,
-                "DarkForestScene",
-                "KeyFragment_Forest",
-                "Mảnh Chìa Khóa Rừng Xanh",
-                new Vector3(15.5f, -0.05f, 0f));
-        }
-        else if (LostTreasureSceneHelper.IsDarkForest(activeScene))
+        if (LostTreasureSceneHelper.IsDarkForest(activeScene))
         {
             SetupDarkForestScene();
         }
         else if (LostTreasureSceneHelper.IsAncientCave(activeScene))
         {
             SetupInsideCaveScene();
+        }
+        else if (LostTreasureSceneHelper.IsGuardianBattlefield(activeScene))
+        {
+            SetupGuardianBattlefieldScene();
         }
         else if (LostTreasureSceneHelper.IsCursedTemple(activeScene))
         {
@@ -117,7 +111,7 @@ public class LandChallengesSetup : MonoBehaviour
     private void SetupDarkForestScene()
     {
         SpawnFragmentAtPositionOrBeforeExit(
-            1,
+            0,
             "InsideCave",
             "KeyFragment_DarkForest",
             "Mảnh Chìa Khóa Rừng Hắc Ám",
@@ -145,7 +139,7 @@ public class LandChallengesSetup : MonoBehaviour
     private void SetupInsideCaveScene()
     {
         SpawnFragmentAtPositionOrBeforeExit(
-            2,
+            1,
             "LastWar",
             "KeyFragment_InsideCave",
             "Mảnh Chìa Khóa Hang Động",
@@ -158,6 +152,28 @@ public class LandChallengesSetup : MonoBehaviour
         SpawnSpikeTrap(new Vector3(7.5f, 18.0f, 0f), SpikeTrapType.Periodic, 1, 1.1f, 1.15f, 2.3f, 0.65f);
         SpawnSpikeTrap(new Vector3(8.5f, 28.0f, 0f), SpikeTrapType.StepTriggered, 1, 0f, 1.1f, 1.9f, 0.55f);
         SpawnSpikeTrap(new Vector3(18.5f, 28.0f, 0f), SpikeTrapType.Periodic, 1, 0.7f, 1.15f, 2.3f, 0.65f);
+    }
+
+    private void SetupGuardianBattlefieldScene()
+    {
+        if (LostTreasureManager.Instance.HasFragment(2)) return;
+        foreach (KeyFragmentPickup existing in FindObjectsByType<KeyFragmentPickup>(FindObjectsSortMode.None))
+            if (existing.FragmentIndex == 2) return;
+
+        GameObject fragment = new GameObject("KeyFragment_Battlefield");
+        fragment.transform.position = new Vector3(0f, 3.0f, 0f);
+        CircleCollider2D collider = fragment.AddComponent<CircleCollider2D>();
+        collider.radius = 1.35f;
+        collider.isTrigger = true;
+        KeyFragmentPickup pickup = fragment.AddComponent<KeyFragmentPickup>();
+        pickup.FragmentIndex = 2;
+        pickup.FragmentName = "Mảnh Chìa Khóa Chiến Trường";
+
+        BossCtrl boss = FindFirstObjectByType<BossCtrl>();
+        if (boss != null)
+        {
+            pickup.SetGuardianEnemies(new GameObject[] { boss.gameObject });
+        }
     }
 
     private void SetupSpecialSanctumScene()

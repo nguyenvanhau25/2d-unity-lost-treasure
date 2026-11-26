@@ -209,13 +209,13 @@ public class UIGoalTutorial : UIDisplay
         this.primaryGoalText.color = new Color(0.15f, 0.08f, 0.02f, 1f);
 
         this.primaryGoalText.text =
-            "<b><size=14.5><color=#6E140E>✦ BẢNG MỤC TIÊU HÀNH TRÌNH ✦</color></size></b>\n" +
+            "<b><size=14.5><color=#6E140E>BẢNG MỤC TIÊU HÀNH TRÌNH</color></size></b>\n" +
             "<color=#3A1F0B>Lần theo Tấm Bản Đồ Cổ vượt qua các vùng đất bí ẩn để thu thập đủ <b>4 Mảnh Chìa Khóa Cổ Đại</b>:</color>\n" +
             "<align=left><color=#241205>" +
-            "• <b>Rừng Sao Cổ:</b> Mảnh Sao Rừng (1/4)\n" +
-            "• <b>Rừng Hắc Ám:</b> Vượt bẫy gai & Thủ Lĩnh (2/4)\n" +
-            "• <b>Hang Sâu Cổ Đại:</b> Mảnh Hầm Mỏ (3/4)\n" +
-            "• <b>Đền Cổ Bị Nguyền:</b> Giải ấn & Guardian (4/4)</color></align>\n" +
+            "- <b>Rừng Sao Cổ:</b> Mảnh Sao Rừng (1/4)\n" +
+            "- <b>Rừng Hắc Ám:</b> Vượt bẫy gai & Thủ Lĩnh (2/4)\n" +
+            "- <b>Hang Sâu Cổ Đại:</b> Mảnh Hầm Mỏ (3/4)\n" +
+            "- <b>Đền Cổ Bị Nguyền:</b> Giải ấn & Guardian (4/4)</color></align>\n" +
             $"<color=#5A180C><b>Tiến độ hiện tại: {collected}/4 mảnh chìa khóa</b></color>\n" +
             "<size=11><color=#4A2A10><i>[ Bước ra ngoài hoặc nhấn ESC để đóng ]</i></color></size>";
 

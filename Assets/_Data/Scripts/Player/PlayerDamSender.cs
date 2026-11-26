@@ -11,7 +11,21 @@ public class PlayerDamSender : DamageSender
     protected override void Start()
     {
         base.Start();
-        this.damage = 5; // Buff sword strike to 5 damage
+        this.damage = LostTreasureSceneHelper.GetSwordDamageForCurrentScene();
+    }
+
+    protected override void SendToTransform(Transform collider)
+    {
+        int hpBefore = -1;
+        DamageReceiver receiver = collider.GetComponent<DamageReceiver>();
+        if (receiver != null) hpBefore = receiver.Hp;
+
+        base.SendToTransform(collider);
+
+        if (receiver != null && receiver.Hp < hpBefore)
+        {
+            CombatFeedbackVfx.SpawnSlashImpact(collider.position);
+        }
     }
 
     protected override void LoadComponent()

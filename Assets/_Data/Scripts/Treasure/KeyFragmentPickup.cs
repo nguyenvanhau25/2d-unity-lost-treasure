@@ -41,6 +41,15 @@ public class KeyFragmentPickup : MonoBehaviour
     public int FragmentIndex { get => this.fragmentIndex; set => this.fragmentIndex = value; }
     public string FragmentName { get => this.fragmentName; set => this.fragmentName = value; }
 
+    public void SetGuardianEnemies(GameObject[] enemies)
+    {
+        this.guardianEnemies = enemies;
+        if (this.guardianEnemies != null && this.guardianEnemies.Length > 0 && this.shieldVfx == null)
+        {
+            this.CreateShieldVisual();
+        }
+    }
+
     private void Awake()
     {
         this.initialPosition = transform.position;
@@ -123,8 +132,8 @@ public class KeyFragmentPickup : MonoBehaviour
         {
             int displayIndex = Mathf.Clamp(this.fragmentIndex + 1, 1, 4);
             this.promptText.text = isUnlocked
-                ? $"🔑 {this.fragmentName} [{displayIndex}/4]\n<size=2.1>[Chạm vào bệ đá để nhặt]</size>"
-                : "🔒 ĐANG ĐƯỢC PHONG ẤN";
+                ? $"{this.fragmentName} [{displayIndex}/4]\n<size=21>[Chạm vào bệ đá để nhặt]</size>"
+                : "[PHONG ẤN] ĐANG ĐƯỢC PHONG ẤN";
             this.promptText.color = isUnlocked ? this.fragmentGlowColor : new Color(0.95f, 0.4f, 0.4f);
         }
     }
@@ -169,6 +178,7 @@ public class KeyFragmentPickup : MonoBehaviour
         {
             AudioManagerr.Instance.PlaySFX("Pickup", 1.2f);
         }
+        CombatFeedbackVfx.SpawnPickupBurst(transform.position, this.fragmentGlowColor);
 
         LostTreasureManager.Instance.CollectFragment(this.fragmentIndex, this.fragmentName, this.collectStoryLine);
         StartCoroutine(this.PlayCollectAnimation());
@@ -223,22 +233,9 @@ public class KeyFragmentPickup : MonoBehaviour
 
     private void CreateWorldPrompt()
     {
-        GameObject promptObj = new GameObject("PromptText");
-        promptObj.transform.SetParent(transform, false);
-        promptObj.transform.localPosition = new Vector3(0f, 1.45f, 0f);
-
-        this.promptText = promptObj.AddComponent<TextMeshPro>();
-        if (TMP_Settings.defaultFontAsset != null)
-        {
-            this.promptText.font = TMP_Settings.defaultFontAsset;
-        }
-        int displayIndex = Mathf.Clamp(this.fragmentIndex + 1, 1, 4);
-        this.promptText.text = $"🔑 {this.fragmentName} [{displayIndex}/4]\n<size=2.1>[Chạm vào bệ đá để nhặt]</size>";
-        this.promptText.fontSize = 3.0f;
-        this.promptText.alignment = TextAlignmentOptions.Center;
-        this.promptText.color = this.fragmentGlowColor;
-        this.promptText.sortingLayerID = SortingLayer.NameToID("Effects");
-        this.promptText.sortingOrder = 30;
+        Transform existing = transform.Find("PromptText");
+        if (existing != null) Destroy(existing.gameObject);
+        this.promptText = null;
     }
 
     private void CreateShieldVisual()

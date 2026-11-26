@@ -10,7 +10,7 @@ using UnityEngine;
 public sealed class CursedTempleGuardian : DamageReceiver
 {
     [Header("Guardian Balance")]
-    [SerializeField] private int guardianHealth = 18;
+    [SerializeField] private int guardianHealth = 38;
     [SerializeField] private int contactDamage = 1;
     [SerializeField] private float contactCooldown = 1.6f;
     [SerializeField] private float movementSpeed = 1.6f;
@@ -20,6 +20,10 @@ public sealed class CursedTempleGuardian : DamageReceiver
     private CursedTempleChallenge challenge;
     private SpriteRenderer spriteRenderer;
     private TextMeshPro statusLabel;
+    private GameObject healthBarRoot;
+    private Transform healthFillTransform;
+    private SpriteRenderer healthFillRenderer;
+    private static Sprite solidBarSprite;
     private float nextContactDamageTime;
     private float attackTimer;
     private bool isWarningLunge;
@@ -94,7 +98,7 @@ public sealed class CursedTempleGuardian : DamageReceiver
                 this.lungeDirection = toPlayer.sqrMagnitude > 0.01f ? toPlayer.normalized : Vector2.down;
                 if (AudioManagerr.Instance != null)
                 {
-                    AudioManagerr.Instance.PlaySFX("SwordSlash", 0.55f);
+                    AudioManagerr.Instance.PlaySFX("Sword", 0.55f);
                 }
             }
             this.UpdateHudLabel();
@@ -167,6 +171,7 @@ public sealed class CursedTempleGuardian : DamageReceiver
         {
             AudioManagerr.Instance.PlaySFX("SwordBlood", 0.65f);
         }
+        CombatFeedbackVfx.SpawnSlashImpact(transform.position);
 
         if (this.spriteRenderer != null && !this.isDead)
         {
@@ -197,10 +202,14 @@ public sealed class CursedTempleGuardian : DamageReceiver
             this.spriteRenderer.color = new Color(1f, 0.85f, 0.35f, 0.65f);
         }
 
+        if (this.healthBarRoot != null)
+        {
+            this.healthBarRoot.SetActive(false);
+        }
+
         if (this.statusLabel != null)
         {
-            this.statusLabel.text = "✦ GUARDIAN ĐÃ NGÃ XUỐNG ✦";
-            this.statusLabel.color = new Color(1f, 0.88f, 0.3f, 1f);
+            this.statusLabel.text = "";
         }
 
         this.challenge?.OnGuardianDefeated(transform.position);
@@ -235,35 +244,103 @@ public sealed class CursedTempleGuardian : DamageReceiver
 
     private void CreateGuardianHudLabel()
     {
-        GameObject labelObj = new GameObject("GuardianHudLabel");
+        EnsureBarSprite();
+
+        this.healthBarRoot = new GameObject("GuardianHealthBar");
+        this.healthBarRoot.transform.SetParent(transform, false);
+        this.healthBarRoot.transform.localPosition = new Vector3(0f, 2.25f, 0f);
+
+        GameObject borderObj = new GameObject("Border");
+        borderObj.transform.SetParent(this.healthBarRoot.transform, false);
+        borderObj.transform.localScale = new Vector3(1.66f, 0.24f, 1f);
+        SpriteRenderer borderSr = borderObj.AddComponent<SpriteRenderer>();
+        borderSr.sprite = solidBarSprite;
+        borderSr.color = new Color(0.08f, 0.08f, 0.12f, 0.95f);
+        borderSr.sortingOrder = 18;
+
+        GameObject bgObj = new GameObject("Background");
+        bgObj.transform.SetParent(this.healthBarRoot.transform, false);
+        bgObj.transform.localScale = new Vector3(1.56f, 0.16f, 1f);
+        SpriteRenderer bgSr = bgObj.AddComponent<SpriteRenderer>();
+        bgSr.sprite = solidBarSprite;
+        bgSr.color = new Color(0.24f, 0.1f, 0.12f, 0.92f);
+        bgSr.sortingOrder = 19;
+
+        GameObject fillObj = new GameObject("Fill");
+        fillObj.transform.SetParent(this.healthBarRoot.transform, false);
+        fillObj.transform.localPosition = new Vector3(-0.78f, 0f, 0f);
+        fillObj.transform.localScale = new Vector3(1.56f, 0.16f, 1f);
+        this.healthFillTransform = fillObj.transform;
+        this.healthFillRenderer = fillObj.AddComponent<SpriteRenderer>();
+        this.healthFillRenderer.sprite = CreateLeftPivotBarSprite();
+        this.healthFillRenderer.color = new Color(0.95f, 0.22f, 0.24f, 1f);
+        this.healthFillRenderer.sortingOrder = 20;
+
+        GameObject labelObj = new GameObject("GuardianStateHint");
         labelObj.transform.SetParent(transform, false);
-        labelObj.transform.localPosition = new Vector3(0f, 2.35f, 0f);
+        labelObj.transform.localPosition = new Vector3(0f, 2.55f, 0f);
+        labelObj.transform.localScale = Vector3.one * 0.1f;
 
         this.statusLabel = labelObj.AddComponent<TextMeshPro>();
         if (TMP_Settings.defaultFontAsset != null)
         {
             this.statusLabel.font = TMP_Settings.defaultFontAsset;
         }
-        this.statusLabel.fontSize = 2.5f;
+        this.statusLabel.fontSize = 20f;
         this.statusLabel.alignment = TextAlignmentOptions.Center;
         this.statusLabel.color = new Color(1f, 0.85f, 0.32f, 1f);
-        this.statusLabel.sortingOrder = 18;
+        this.statusLabel.outlineWidth = 0.22f;
+        this.statusLabel.outlineColor = new Color32(10, 12, 20, 220);
+        this.statusLabel.sortingOrder = 21;
     }
 
     private void UpdateHudLabel()
     {
-        if (this.statusLabel == null || this.isDead) return;
+        if (this.isDead) return;
 
-        string stateHint = "";
+        if (this.healthFillTransform != null)
+        {
+            float ratio = Mathf.Clamp01((float)Mathf.Max(0, this.hp) / Mathf.Max(1, this.hpMax));
+            this.healthFillTransform.localScale = new Vector3(1.56f * ratio, 0.16f, 1f);
+        }
+
+        if (this.statusLabel == null) return;
         if (this.isWarningLunge)
         {
-            stateHint = "\n<size=2.0><color=#FF9922>⚠ SẮP LAO TỚI — HÃY NÉ!</color></size>";
+            this.statusLabel.text = "NÉ!";
+            this.statusLabel.color = new Color(1f, 0.6f, 0.14f, 1f);
         }
         else if (this.isRecovering)
         {
-            stateHint = "\n<size=2.0><color=#55FFCC>✦ ĐANG SƠ HỞ — TẤN CÔNG NGAY!</color></size>";
+            this.statusLabel.text = "ĐÁNH!";
+            this.statusLabel.color = new Color(0.35f, 1f, 0.8f, 1f);
         }
+        else
+        {
+            this.statusLabel.text = "";
+        }
+    }
 
-        this.statusLabel.text = $"⚔ GUARDIAN ĐỀN CỔ [{Mathf.Max(0, this.hp)}/{this.hpMax} HP]{stateHint}";
+    private static void EnsureBarSprite()
+    {
+        if (solidBarSprite != null) return;
+        Texture2D tex = new Texture2D(4, 4, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Point;
+        for (int y = 0; y < 4; y++)
+            for (int x = 0; x < 4; x++)
+                tex.SetPixel(x, y, Color.white);
+        tex.Apply();
+        solidBarSprite = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+    }
+
+    private static Sprite CreateLeftPivotBarSprite()
+    {
+        Texture2D tex = new Texture2D(4, 4, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Point;
+        for (int y = 0; y < 4; y++)
+            for (int x = 0; x < 4; x++)
+                tex.SetPixel(x, y, Color.white);
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0f, 0.5f), 4f);
     }
 }

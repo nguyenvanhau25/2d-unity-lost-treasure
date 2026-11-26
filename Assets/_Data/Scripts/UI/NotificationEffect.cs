@@ -277,7 +277,7 @@ public class NotificationEffect : MonoBehaviour
 
         TextMeshProUGUI headerTmp = headerObj.AddComponent<TextMeshProUGUI>();
         headerTmp.font = cleanFont;
-        headerTmp.text = "✦ CHỈ DẪN THÁM HIỂM — BẢNG MỤC TIÊU CỔ ✦";
+        headerTmp.text = "CHỈ DẪN THÁM HIỂM - BẢNG MỤC TIÊU CỔ";
         headerTmp.fontSize = 13.5f;
         headerTmp.fontStyle = FontStyles.Bold;
         headerTmp.characterSpacing = 1.5f;

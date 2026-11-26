@@ -125,13 +125,16 @@ public sealed class CursedTempleChallenge : MonoBehaviour
         GameObject labelObj = new GameObject("AltarPortalLabel");
         labelObj.transform.SetParent(altar.transform, false);
         labelObj.transform.localPosition = new Vector3(0f, 1.85f, 0f);
+        labelObj.transform.localScale = Vector3.one * 0.1f;
         this.altarStatusLabel = labelObj.AddComponent<TextMeshPro>();
         if (TMP_Settings.defaultFontAsset != null)
         {
             this.altarStatusLabel.font = TMP_Settings.defaultFontAsset;
         }
-        this.altarStatusLabel.fontSize = 2.0f;
+        this.altarStatusLabel.fontSize = 20f;
         this.altarStatusLabel.alignment = TextAlignmentOptions.Center;
+        this.altarStatusLabel.outlineWidth = 0.22f;
+        this.altarStatusLabel.outlineColor = new Color32(10, 12, 20, 220);
         this.altarStatusLabel.sortingOrder = 16;
         this.UpdateAltarPrompt(false);
     }
@@ -141,13 +144,12 @@ public sealed class CursedTempleChallenge : MonoBehaviour
         if (this.altarStatusLabel == null) return;
         if (unlocked)
         {
-            this.altarStatusLabel.text = "⛩ CỔNG DỊCH CHUYỂN CẤM ĐỊA KHO BÁU\n<size=1.6>[Nhặt Mảnh Chìa Khóa rồi bước vào Bệ Thờ]</size>";
+            this.altarStatusLabel.text = "CỔNG KHO BÁU";
             this.altarStatusLabel.color = new Color(1f, 0.9f, 0.35f, 1f);
         }
         else
         {
-            this.altarStatusLabel.text = "⛩ BỆ THỜ CỔ ĐẠI (ĐANG PHONG ẤN)";
-            this.altarStatusLabel.color = new Color(0.75f, 0.8f, 0.9f, 0.85f);
+            this.altarStatusLabel.text = "";
         }
     }
 
@@ -203,19 +205,6 @@ public sealed class CursedTempleChallenge : MonoBehaviour
             }
         }
 
-        GameObject gateLabelObj = new GameObject("SealedGateLabel");
-        gateLabelObj.transform.SetParent(sealedGate.transform, false);
-        gateLabelObj.transform.localPosition = new Vector3(0f, 2.65f, 0f);
-        TextMeshPro gateLabel = gateLabelObj.AddComponent<TextMeshPro>();
-        if (TMP_Settings.defaultFontAsset != null)
-        {
-            gateLabel.font = TMP_Settings.defaultFontAsset;
-        }
-        gateLabel.fontSize = 2.4f;
-        gateLabel.alignment = TextAlignmentOptions.Center;
-        gateLabel.color = new Color(0.4f, 0.95f, 1f, 1f);
-        gateLabel.sortingOrder = 16;
-
         // 4. Bia Đá Giải Đố Phong Ấn đặt ngay chính giữa sảnh đền (0, 3.2) ngay trước Cửa Phong Ấn (0, 6.3)
         // Người chơi chỉ cần tiến thẳng lên chạm vào Bia Đá và giải 3 câu đố bất kỳ để mở Cửa Phong Ấn!
         GameObject tabletObject = new GameObject("CursedTempleRiddleTablet");
@@ -228,7 +217,7 @@ public sealed class CursedTempleChallenge : MonoBehaviour
         AncientRunePillar[] pillars = new AncientRunePillar[] { mainTablet };
 
         AncientRunePuzzle puzzle = gameObject.AddComponent<AncientRunePuzzle>();
-        puzzle.Configure(pillars, guardianObject, sealedGate, gateLabel);
+        puzzle.Configure(pillars, guardianObject, sealedGate, null);
     }
 
     private void CreateSpikeTrap(Vector3 position, SpikeTrapType trapType, float startDelay)

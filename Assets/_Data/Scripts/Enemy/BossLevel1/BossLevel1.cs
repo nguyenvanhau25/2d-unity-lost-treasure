@@ -70,28 +70,28 @@ public class BossLevel1 : MonoBehaviour
         if (isSpecialScene)
         {
             this.contactDamage = 1;
-            this.maxHealth = 40;
-            this.currentHealth = 40;
+            this.maxHealth = 36;
+            this.currentHealth = 36;
             this.speed = Mathf.Min(this.speed, 2.0f);
             this.timeRandomSkill = 3.5f;
             this.bulletSpeedNormal = 9.5f;
             this.bulletSpeedAround = 6.0f;
             this.bulletsAroundCount = 6;
-            this.slashDamage = LostTreasureSceneHelper.GetSwordDamageForCurrentScene();
-            this.arrowDamage = LostTreasureSceneHelper.GetArrowDamageForCurrentScene();
+            this.slashDamage = Mathf.Max(this.slashDamage, 5);
+            this.arrowDamage = Mathf.Max(this.arrowDamage, 4);
         }
         else
         {
             this.contactDamage = 1;
-            this.maxHealth = Mathf.Max(this.maxHealth, 45);
+            this.maxHealth = 48;
             this.currentHealth = this.maxHealth;
             this.speed = Mathf.Min(this.speed, 2.2f);
             this.timeRandomSkill = Mathf.Max(this.timeRandomSkill, 2.8f);
             this.bulletSpeedNormal = Mathf.Min(this.bulletSpeedNormal, 10.5f);
             this.bulletSpeedAround = Mathf.Min(this.bulletSpeedAround, 6.5f);
             this.bulletsAroundCount = Mathf.Min(this.bulletsAroundCount, 8);
-            this.slashDamage = LostTreasureSceneHelper.GetSwordDamageForCurrentScene();
-            this.arrowDamage = LostTreasureSceneHelper.GetArrowDamageForCurrentScene();
+            this.slashDamage = Mathf.Max(this.slashDamage, 5);
+            this.arrowDamage = Mathf.Max(this.arrowDamage, 4);
         }
         if (this.hPSlider != null)
         {
@@ -137,7 +137,6 @@ public class BossLevel1 : MonoBehaviour
         }
         if (AudioManagerr.Instance != null)
             AudioManagerr.Instance.PlaySFX(this.hitSoundName, this.hitSoundVolume);
-        CombatFeedbackVfx.SpawnSlashImpact(transform.position);
 
         if (this.currentHealth == 0) this.Die();
     }

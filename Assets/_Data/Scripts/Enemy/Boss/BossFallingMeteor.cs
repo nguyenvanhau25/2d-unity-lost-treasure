@@ -102,6 +102,7 @@ public class BossFallingMeteor : MonoBehaviour
 
         state = MeteorState.Impact;
         stateTimer = 0f;
+        CameraJuice.Shake(0.22f, 0.3f);
         rockRenderer.enabled = false;
         if (rockCollider != null) rockCollider.enabled = false;
         if (impactRenderer == null)

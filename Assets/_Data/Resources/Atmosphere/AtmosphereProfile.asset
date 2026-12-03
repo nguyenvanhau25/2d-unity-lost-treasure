@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55aae03884041424e989b3db9ff8ce8f, type: 3}
+  m_Name: AtmosphereProfile
+  m_EditorClassIdentifier: Assembly-CSharp::AtmosphereProfile
+  lands:
+  - theme: 1
+    exploreMusic: {fileID: 8300000, guid: ddbc878d0fc9cb74b8aee819c45a02b5, type: 3}
+    exploreVolume: 0.45
+    combatMusic: {fileID: 0}
+  - theme: 2
+    exploreMusic: {fileID: 8300000, guid: 50bd606008f0d4f4180c404953100b56, type: 3}
+    exploreVolume: 0.42
+    combatMusic: {fileID: 0}
+  - theme: 3
+    exploreMusic: {fileID: 8300000, guid: 310ed522aceb44648b31343e61becb79, type: 3}
+    exploreVolume: 0.4
+    combatMusic: {fileID: 0}
+  - theme: 4
+    exploreMusic: {fileID: 8300000, guid: 58c05f69089b94e8fb546633fd1593da, type: 3}
+    exploreVolume: 0.38
+    combatMusic: {fileID: 0}
+  - theme: 5
+    exploreMusic: {fileID: 8300000, guid: c02b8601e47ef7145a69acd86640c41d, type: 3}
+    exploreVolume: 0.42
+    combatMusic: {fileID: 0}
+  - theme: 6
+    exploreMusic: {fileID: 8300000, guid: c47a4c707dcfd0b45b090a81c737f4ff, type: 3}
+    exploreVolume: 0.4
+    combatMusic: {fileID: 0}
+  - theme: 7
+    exploreMusic: {fileID: 8300000, guid: c02b8601e47ef7145a69acd86640c41d, type: 3}
+    exploreVolume: 0.42
+    combatMusic: {fileID: 0}
+  defaultCombatMusic: {fileID: 8300000, guid: ab3c59f380e557742b00ddd5b7cd57e2, type: 3}
+  combatVolume: 0.5
+  victoryStinger: {fileID: 8300000, guid: 1c229f8d2e93ffc4f8c64b9f764bcda3, type: 3}
+  victoryMusic: {fileID: 8300000, guid: 38683e985f5344a47a46521448b06784, type: 3}
+  ambienceVolume: 0.35
+  sfxLibrary:
+  - soundName: 12
+    clip: {fileID: 8300000, guid: 1c229f8d2e93ffc4f8c64b9f764bcda3, type: 3}
+  - soundName: 13
+    clip: {fileID: 8300000, guid: f32d8d60f197f204ba10bab042d4cf87, type: 3}
+  - soundName: 6
+    clip: {fileID: 8300000, guid: e230d8bb6980d804ba7bca84b70f80b4, type: 3}
+  - soundName: 14
+    clip: {fileID: 8300000, guid: e11b008ea12a727459739fc9ba759a39, type: 3}
+  spriteMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  forestProps:
+  - {fileID: -1639385566, guid: fab1e6545464e1a48901c50afdc23d93, type: 3}
+  - {fileID: -1522664356, guid: fab1e6545464e1a48901c50afdc23d93, type: 3}
+  - {fileID: 1248783072, guid: fab1e6545464e1a48901c50afdc23d93, type: 3}
+  - {fileID: -636612359, guid: fab1e6545464e1a48901c50afdc23d93, type: 3}
+  - {fileID: -657775427, guid: fab1e6545464e1a48901c50afdc23d93, type: 3}
+  - {fileID: 2107097751, guid: fab1e6545464e1a48901c50afdc23d93, type: 3}
+  - {fileID: 681612724, guid: fab1e6545464e1a48901c50afdc23d93, type: 3}
+  - {fileID: 1208561668, guid: fab1e6545464e1a48901c50afdc23d93, type: 3}
+  - {fileID: 902341072, guid: fab1e6545464e1a48901c50afdc23d93, type: 3}
+  - {fileID: -1707589023, guid: fab1e6545464e1a48901c50afdc23d93, type: 3}
+  - {fileID: 232901979, guid: fab1e6545464e1a48901c50afdc23d93, type: 3}
+  - {fileID: 277172174, guid: fab1e6545464e1a48901c50afdc23d93, type: 3}
+  - {fileID: 1757654412, guid: fab1e6545464e1a48901c50afdc23d93, type: 3}
+  sanctumRocks:
+  - {fileID: 21300000, guid: 8ea2ea1f28e7447ac943714f1ef7fae9, type: 3}
+  - {fileID: 21300000, guid: 819d349f0d3f54eecac2ed309d6f97a1, type: 3}
+  - {fileID: 21300000, guid: 2ab63786853d5408b94f25ec2c8883b7, type: 3}
+  - {fileID: 21300000, guid: 50ba275dcd62e47b0b07e37b43a997fa, type: 3}
+  sanctumBushFrames:
+  - {fileID: -3885278797278204714, guid: a84dffbcf25d54440af977606896fc46, type: 3}
+  - {fileID: 8467942844960169732, guid: a84dffbcf25d54440af977606896fc46, type: 3}
+  - {fileID: -4988311467233121452, guid: a84dffbcf25d54440af977606896fc46, type: 3}
+  - {fileID: -2076943503388869069, guid: a84dffbcf25d54440af977606896fc46, type: 3}
+  - {fileID: 2847678715978982054, guid: a84dffbcf25d54440af977606896fc46, type: 3}
+  - {fileID: -7511650321784113099, guid: a84dffbcf25d54440af977606896fc46, type: 3}
+  - {fileID: 5249359379302588804, guid: a84dffbcf25d54440af977606896fc46, type: 3}
+  - {fileID: -38965159418246943, guid: a84dffbcf25d54440af977606896fc46, type: 3}

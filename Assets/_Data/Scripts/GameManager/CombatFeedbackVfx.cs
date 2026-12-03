@@ -18,11 +18,15 @@ public static class CombatFeedbackVfx
     public static void SpawnSlashImpact(Vector3 position)
     {
         SpawnBurst(position + new Vector3(0f, 0.35f, 0f), new Color(1f, 0.85f, 0.32f, 0.95f), 1.05f, 0.28f, 6, true);
+        // Hit-stop + rung nhẹ để mỗi nhát chém có "lực".
+        CameraJuice.HitStop(0.045f);
+        CameraJuice.Shake(0.07f, 0.12f);
     }
 
     public static void SpawnArrowImpact(Vector3 position)
     {
         SpawnBurst(position + new Vector3(0f, 0.3f, 0f), new Color(0.45f, 0.94f, 1f, 0.95f), 0.85f, 0.25f, 5, true);
+        CameraJuice.Shake(0.04f, 0.1f);
     }
 
     public static void SpawnWeaponSwitchFlash(Vector3 position, bool isBow)

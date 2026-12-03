@@ -17,7 +17,8 @@ public class AudioManagerr : DinoBehaviourScript
     {
         base.Start();
         this.ClockMusic();
-        if (LostTreasureSceneHelper.IsAncientCave(SceneManager.GetActiveScene().name))
+        // Nhạc nền từng vùng đất do SceneAtmosphereDirector điều khiển; chỉ dùng nhạc cũ khi không có Director.
+        if (SceneAtmosphereDirector.Instance == null && LostTreasureSceneHelper.IsAncientCave(SceneManager.GetActiveScene().name))
         {
             OpenMusic();
             PlayMusic("MusicInsideCave");
@@ -36,6 +37,8 @@ public class AudioManagerr : DinoBehaviourScript
     }
     public void OpenMusic()
     {
+        // Director tự chuyển nhạc khám phá/chiến đấu theo khoảng cách tới Boss nên không bật nguồn nhạc cũ chồng lên.
+        if (SceneAtmosphereDirector.Instance != null) return;
         if (this.musicSource != null) this.musicSource.gameObject.SetActive(true);
     }
     public void PlayMusic(string name)
@@ -62,16 +65,30 @@ public class AudioManagerr : DinoBehaviourScript
     public void PlaySFX(string name)
     {
         if (this.sfxSource == null) return;
-        Sound s = Array.Find(sfxSound, sound => sound.soundName.ToString() == name);
+        Sound s = this.FindSfx(name);
         if (s == null) return;
         this.sfxSource.PlayOneShot(s.clip);
     }
     public void PlaySFX(string name, float volume)
     {
         if (this.sfxSource == null) return;
-        Sound s = Array.Find(sfxSound, sound => sound.soundName.ToString() == name);
+        Sound s = this.FindSfx(name);
         if (s == null) return;
         this.sfxSource.PlayOneShot(s.clip, volume);
+    }
+    protected Sound FindSfx(string name)
+    {
+        // "SelectSound"/"StartSound" không có trong enum SelectSound nên trước đây bị im lặng.
+        if (name == "SelectSound") name = SelectSound.Pickup.ToString();
+        else if (name == "StartSound") name = SelectSound.ResonanceSkill.ToString();
+
+        Sound s = Array.Find(sfxSound, sound => sound.soundName.ToString() == name && sound.clip != null);
+        if (s != null) return s;
+
+        // Scene thiếu clip (vd: Victory, ClickBtn) thì lấy từ thư viện chung trong AtmosphereProfile.
+        AtmosphereProfile profile = AtmosphereProfile.Load();
+        if (profile == null || profile.sfxLibrary == null) return null;
+        return Array.Find(profile.sfxLibrary, sound => sound.soundName.ToString() == name && sound.clip != null);
     }
     private void OnDestroy()
     {
